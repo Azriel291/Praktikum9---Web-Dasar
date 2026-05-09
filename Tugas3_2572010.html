@@ -1,0 +1,126 @@
+<!-- 2572010 - Azriel-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SettingWeb - 2572010</title>
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 50px;
+        background-color: white;
+        transition: background-color 0.3s;
+    }
+    .container{
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 600px;
+        margin: auto;
+        border: 1px solid black;
+    }
+    h2{
+        text-align: center;
+    }
+    .form{
+        margin-bottom: 20px;
+        select{
+            width: 100%;
+            padding: 8px;
+            border: 1px solid black;
+            border-radius: 5px;
+        }
+    }
+    
+    .buton{
+        width: 100%;
+        padding: 10px;
+        color: white;
+        background-color: blue;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .output{
+        text-align: center;
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ubah Warna Halaman</h2>
+    
+    <div class="form">
+        <div>Pilih Warna Latar Belakang:</div>
+        <select id="bg-color">
+            <option value="red">Merah</option>
+            <option value="blue">Biru</option>
+            <option value="green">Hijau</option>
+            <option value="yellow">Kuning</option>
+            <option value="white">Putih</option>
+        </select>
+    </div>
+
+    <div class="form">
+        <div>Pilih Warna Tombol:</div>
+        <select id="btn-color">
+            <option value="red">Merah</option>
+            <option value="blue">Biru</option>
+            <option value="green">Hijau</option>
+            <option value="yellow">Kuning</option>
+            <option value="white">Putih</option>
+        </select>
+    </div>
+
+    <div class="form">
+        <div>Pilih Warna Teks:</div>
+        <select id="text-color">
+            <option value="red">Merah</option>
+            <option value="blue">Biru</option>
+            <option value="green">Hijau</option>
+            <option value="yellow">Kuning</option>
+            <option value="black">Hitam</option>
+        </select>
+    </div>
+
+    <button id="main-btn" class="buton" onclick="ubahHalaman()">Ganti Warna</button>
+
+    <div class="output" id="hasil"></div>
+</div>
+
+<script>
+    function ubahHalaman() {
+        var bgColor = document.getElementById("bg-color").value;
+        var btnColor = document.getElementById("btn-color").value;
+        var textColor = document.getElementById("text-color").value;
+        document.body.style.backgroundColor = bgColor;
+        document.getElementById("main-btn").style.backgroundColor = btnColor;
+
+        var namaWarna = "";
+        if (textColor === "red") {
+            namaWarna = "merah";
+        } else if (textColor === "blue") {
+            namaWarna = "biru";
+        } else if (textColor === "green") {
+            namaWarna = "hijau";
+        } else if (textColor === "yellow") {
+            namaWarna = "kuning";
+        } else if (textColor === "black") {
+            namaWarna = "hitam";
+        }
+
+        var elemenTeks = document.getElementById("hasil");
+        elemenTeks.style.color = textColor;
+        elemenTeks.textContent = "Ini " + namaWarna;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!-- 2572010 - Azriel-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI - 2572010</title>
+<style>
+    
+    body{
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: white;
+    }
+    .container{
+        background-color: white;
+        padding: 20px;
+        border: 1px solid grey;
+        max-width: 400px;
+    }
+    .input{
+        margin-bottom: 10px;
+    }
+   
+    .hasil{
+        display: none;
+        margin-top: 20px;
+        padding: 15px;
+        border: 1px solid grey;
+        background-color: white;
+    }
+    .kategori{
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kalkulator BMI</h1>
+    
+    <div class="input">
+        <span>Jenis Kelamin:</span>
+        <select id="kelamin">
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+        </select>
+    </div>
+    <div class="input">
+        <span>Umur (tahun):</span>
+        <input type="" id="umur">
+    </div>
+    <div class="input">
+        <span>Tinggi Badan (cm):</span>
+        <input type="" id="tinggi">
+    </div>
+    <div class="input">
+        <span>Berat Badan (kg):</span>
+        <input type="" id="berat">
+    </div>
+
+        
+    <button onclick="hitungBMI()">Hitung BMI</button>
+    <button onclick="resetForm()">Reset</button>
+
+    <div class="hasil" id="hasil">
+        <h3>Hasil BMI Anda</h3>
+        <p>BMI: <span id="bmi-value"></span></p>
+        <p>Kategori: <span id="bmi-category"></span></p>
+        <p id="bmi-desc"></p>
+    </div>
+
+    <div class="kategori">
+        <h3>Kategori BMI</h3>
+        <ul>
+            <li>Kekurangan Berat Badan: < 18.5</li>
+            <li>Normal: 18.5 - 24.9</li>
+            <li>Kelebihan Berat Badan: 25.0 - 29.9</li>
+            <li>Obesitas: >= 30.0</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function hitungBMI() {
+        var tinggiCm = document.getElementById("tinggi").value;
+        var beratKg = document.getElementById("berat").value;
+        var umur = document.getElementById("umur").value;
+
+        if (tinggiCm === "" || beratKg === "" || umur === "" || tinggiCm <= 0 || beratKg <= 0) {
+            alert("Harap masukkan data yang valid dan tidak boleh kosong!");
+            return;
+        }
+        
+        var tinggiM = parseFloat(tinggiCm) / 100; 
+        var berat = parseFloat(beratKg);
+        var bmi = berat / (tinggiM * tinggiM); 
+        var kategori = "";  
+        var deskripsi = "";
+
+        
+        if (bmi < 18.5) {
+            kategori = "Kekurangan Berat Badan";
+            deskripsi = "Berat badan kamu kurang dari ideal. Pertimbangkan pola makan bergizi untuk menaikkan berat badan secara sehat.";
+        } else if (bmi >= 18.5 && bmi <= 24.9) {
+            kategori = "Normal";
+            deskripsi = "Selamat! Berat badan kamu ideal. Pertahankan dengan pola makan sehat dan olahraga rutin.";
+        } else if (bmi >= 25.0 && bmi <= 29.9) {
+            kategori = "Kelebihan Berat Badan";
+            deskripsi = "Berat badan kamu sedikit di atas ideal. Mulai perbaiki pola makan dan tingkatkan aktivitas fisik.";
+        } else {
+            kategori = "Obesitas";
+            deskripsi = "Berat badan kamu jauh di atas ideal. Segera konsultasikan dengan dokter atau ahli gizi.";
+        }
+
+        
+        document.getElementById("bmi-value").textContent = bmi.toFixed(1);
+        document.getElementById("bmi-category").textContent = kategori;
+        document.getElementById("bmi-desc").textContent = deskripsi; 
+        document.getElementById("hasil").style.display = "block";
+    }
+
+    function resetForm() {
+        document.getElementById("kelamin").value = "Laki-laki";
+        document.getElementById("umur").value = "";
+        document.getElementById("tinggi").value = "";
+        document.getElementById("berat").value = "";
+        document.getElementById("hasil").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
